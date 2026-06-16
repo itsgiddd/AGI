@@ -70,36 +70,44 @@ export default function TradingChart() {
     }
   }, [])
 
+  // Render candles. A full setData runs on symbol/timeframe change or when new
+  // candles are appended (history may load asynchronously in live mode); a
+  // lightweight `update` runs for in-place ticks of the latest candle.
+  const renderKeyRef = useRef<string>('')
+  const lenRef = useRef<number>(0)
   useEffect(() => {
-    if (!candleSeriesRef.current) return
+    const series = candleSeriesRef.current
+    if (!series) return
     const symbolCandles = candles[selectedSymbol]
     if (!symbolCandles || symbolCandles.length === 0) return
 
-    const formatted = symbolCandles.map((c) => ({
-      time: c.time as UTCTimestamp,
-      open: c.open,
-      high: c.high,
-      low: c.low,
-      close: c.close,
-    }))
-    candleSeriesRef.current.setData(formatted)
-    chartRef.current?.timeScale().fitContent()
-  }, [selectedSymbol])
+    const key = `${selectedSymbol}|${selectedTimeframe}`
+    const reload = key !== renderKeyRef.current || symbolCandles.length !== lenRef.current
 
-  // Update last candle on every candle update
-  useEffect(() => {
-    if (!candleSeriesRef.current) return
-    const symbolCandles = candles[selectedSymbol]
-    if (!symbolCandles || symbolCandles.length === 0) return
-    const last = symbolCandles[symbolCandles.length - 1]
-    candleSeriesRef.current.update({
-      time: last.time as UTCTimestamp,
-      open: last.open,
-      high: last.high,
-      low: last.low,
-      close: last.close,
-    })
-  }, [candles, selectedSymbol])
+    if (reload) {
+      series.setData(
+        symbolCandles.map((c) => ({
+          time: c.time as UTCTimestamp,
+          open: c.open,
+          high: c.high,
+          low: c.low,
+          close: c.close,
+        }))
+      )
+      if (key !== renderKeyRef.current) chartRef.current?.timeScale().fitContent()
+      renderKeyRef.current = key
+      lenRef.current = symbolCandles.length
+    } else {
+      const last = symbolCandles[symbolCandles.length - 1]
+      series.update({
+        time: last.time as UTCTimestamp,
+        open: last.open,
+        high: last.high,
+        low: last.low,
+        close: last.close,
+      })
+    }
+  }, [candles, selectedSymbol, selectedTimeframe])
 
   return (
     <div className="bg-[#0F1629] rounded-xl border border-[#1E2D4A] flex flex-col h-full">

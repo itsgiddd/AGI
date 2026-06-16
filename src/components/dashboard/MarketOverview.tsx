@@ -1,6 +1,7 @@
 import { useMarketStore } from '../../store/marketStore'
 import { TrendingUp, TrendingDown } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { formatFx } from '../../services/oanda'
 
 export default function MarketOverview() {
   const assets = useMarketStore((s) => s.assets)
@@ -35,9 +36,7 @@ export default function MarketOverview() {
                 )}
               </div>
               <div className="text-white font-mono text-sm font-semibold">
-                ${asset.price >= 1000
-                  ? asset.price.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
-                  : asset.price.toFixed(2)}
+                {formatFx(asset.symbol, asset.price)}
               </div>
               <div
                 className={`text-xs mt-1 font-medium ${

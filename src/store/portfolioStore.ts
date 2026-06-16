@@ -23,12 +23,14 @@ interface PortfolioState {
 }
 
 const NAMES: Record<string, string> = {
-  'BTC/USD': 'Bitcoin',
-  'ETH/USD': 'Ethereum',
-  'SOL/USD': 'Solana',
-  AAPL: 'Apple Inc.',
-  TSLA: 'Tesla Inc.',
-  NVDA: 'NVIDIA Corp.',
+  'EUR/USD': 'Euro / US Dollar',
+  'GBP/USD': 'British Pound / US Dollar',
+  'USD/JPY': 'US Dollar / Japanese Yen',
+  'AUD/USD': 'Australian Dollar / US Dollar',
+  'USD/CHF': 'US Dollar / Swiss Franc',
+  'USD/CAD': 'US Dollar / Canadian Dollar',
+  'NZD/USD': 'New Zealand Dollar / US Dollar',
+  'EUR/GBP': 'Euro / British Pound',
 }
 
 function generatePerformanceHistory(): PerformancePoint[] {
@@ -43,12 +45,13 @@ function generatePerformanceHistory(): PerformancePoint[] {
 }
 
 export const usePortfolioStore = create<PortfolioState>((set, get) => ({
+  // Illustrative demo positions (units of base currency). This app is read-only
+  // for live data; the portfolio is a local sample, not real OANDA positions.
   holdings: [
-    { symbol: 'BTC/USD', name: 'Bitcoin', quantity: 0.5, avgCost: 58000 },
-    { symbol: 'ETH/USD', name: 'Ethereum', quantity: 3, avgCost: 3200 },
-    { symbol: 'SOL/USD', name: 'Solana', quantity: 25, avgCost: 140 },
-    { symbol: 'AAPL', name: 'Apple Inc.', quantity: 10, avgCost: 190 },
-    { symbol: 'NVDA', name: 'NVIDIA Corp.', quantity: 5, avgCost: 720 },
+    { symbol: 'EUR/USD', name: 'Euro / US Dollar', quantity: 10000, avgCost: 1.08 },
+    { symbol: 'GBP/USD', name: 'British Pound / US Dollar', quantity: 5000, avgCost: 1.265 },
+    { symbol: 'USD/JPY', name: 'US Dollar / Japanese Yen', quantity: 8000, avgCost: 156.8 },
+    { symbol: 'AUD/USD', name: 'Australian Dollar / US Dollar', quantity: 12000, avgCost: 0.66 },
   ],
   cash: 15000,
   orders: [],

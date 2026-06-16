@@ -1,11 +1,11 @@
 import { NavLink } from 'react-router-dom'
-import { LayoutDashboard, TrendingUp, PieChart, BarChart2, Zap } from 'lucide-react'
+import { LayoutDashboard, TrendingUp, PieChart, Settings, Zap } from 'lucide-react'
 
 const navItems = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { to: '/trading', icon: TrendingUp, label: 'Trading' },
   { to: '/portfolio', icon: PieChart, label: 'Portfolio' },
-  { to: '/markets', icon: BarChart2, label: 'Markets' },
+  { to: '/settings', icon: Settings, label: 'Settings' },
 ]
 
 export default function Sidebar() {

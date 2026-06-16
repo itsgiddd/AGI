@@ -5,3 +5,6 @@ dist-ssr
 .env
 .env.local
 .env.production
+
+# Rust / Tauri build output
+src-tauri/target

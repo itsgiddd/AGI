@@ -1,12 +1,16 @@
 import type { Asset, Candle } from '../types/trading'
 
+// Forex pairs (symbols match FX_PAIRS in services/oanda.ts). The base prices are
+// only used to seed the simulated dev-preview when no live OANDA feed is active.
 export const ASSET_CONFIGS = [
-  { symbol: 'BTC/USD', name: 'Bitcoin', basePrice: 67500 },
-  { symbol: 'ETH/USD', name: 'Ethereum', basePrice: 3850 },
-  { symbol: 'SOL/USD', name: 'Solana', basePrice: 185 },
-  { symbol: 'AAPL', name: 'Apple Inc.', basePrice: 215 },
-  { symbol: 'TSLA', name: 'Tesla Inc.', basePrice: 248 },
-  { symbol: 'NVDA', name: 'NVIDIA Corp.', basePrice: 875 },
+  { symbol: 'EUR/USD', name: 'Euro / US Dollar', basePrice: 1.085 },
+  { symbol: 'GBP/USD', name: 'British Pound / US Dollar', basePrice: 1.27 },
+  { symbol: 'USD/JPY', name: 'US Dollar / Japanese Yen', basePrice: 157.5 },
+  { symbol: 'AUD/USD', name: 'Australian Dollar / US Dollar', basePrice: 0.665 },
+  { symbol: 'USD/CHF', name: 'US Dollar / Swiss Franc', basePrice: 0.895 },
+  { symbol: 'USD/CAD', name: 'US Dollar / Canadian Dollar', basePrice: 1.37 },
+  { symbol: 'NZD/USD', name: 'New Zealand Dollar / US Dollar', basePrice: 0.61 },
+  { symbol: 'EUR/GBP', name: 'Euro / British Pound', basePrice: 0.854 },
 ]
 
 export function generateCandles(basePrice: number, count: number): Candle[] {

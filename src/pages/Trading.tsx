@@ -1,4 +1,5 @@
 import { useMarketStore } from '../store/marketStore'
+import { formatFx } from '../services/oanda'
 import TradingChart from '../components/trading/TradingChart'
 import OrderBook from '../components/trading/OrderBook'
 import OrderForm from '../components/trading/OrderForm'
@@ -36,9 +37,7 @@ export default function Trading() {
                 </div>
                 <div className="text-right">
                   <div className="text-white font-mono">
-                    ${asset.price >= 1000
-                      ? asset.price.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
-                      : asset.price.toFixed(2)}
+                    {formatFx(asset.symbol, asset.price)}
                   </div>
                   <div className={isPositive ? 'text-[#10B981]' : 'text-[#EF4444]'}>
                     {isPositive ? '+' : ''}{asset.changePercent24h.toFixed(2)}%

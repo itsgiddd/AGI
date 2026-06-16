@@ -2,6 +2,7 @@ import { useMarketStore } from '../../store/marketStore'
 import { useEffect, useRef, useState } from 'react'
 import { Star } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { formatFx } from '../../services/oanda'
 
 export default function WatchList() {
   const assets = useMarketStore((s) => s.assets)
@@ -64,9 +65,7 @@ export default function WatchList() {
               </div>
               <div className="text-right">
                 <div className="text-white text-xs font-mono">
-                  ${asset.price >= 1000
-                    ? asset.price.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
-                    : asset.price.toFixed(2)}
+                  {formatFx(asset.symbol, asset.price)}
                 </div>
                 <div
                   className={`text-xs ${isPositive ? 'text-[#10B981]' : 'text-[#EF4444]'}`}
